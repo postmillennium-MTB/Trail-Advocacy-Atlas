@@ -94,6 +94,24 @@
 <meta name="supported-color-schemes" content="light">
 <meta name="theme-color" content="#eef3f0"><!-- caribou paper; applyTheme() keeps it in step after load -->
 <title>US MTB Trail Advocacy Atlas</title>
+<!-- SHARE PREVIEW + ICONS. Visitors normally arrive through the PMR wrapper page, which carries its own
+     copy of these tags; these cover a link to the GitHub Pages address itself. Keep both in step.
+     The preview image lives in the pmr-website repo (images/preview-trail-advocacy-atlas.jpg). -->
+<meta name="description" content="A directory of nonprofit mountain bike trail groups in every state, from national networks to local chapters, with an illustrative cost comparison of building a trail with or without a nonprofit partner.">
+<link rel="canonical" href="https://www.postmillenniumrenaissance.com/trail-advocacy-atlas/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.postmillenniumrenaissance.com/trail-advocacy-atlas/">
+<meta property="og:title" content="Trail Advocacy Atlas — Post Millennium Renaissance">
+<meta property="og:description" content="A directory of nonprofit mountain bike trail groups in every state, from national networks to local chapters, with an illustrative cost comparison of building a trail with or without a nonprofit partner.">
+<meta property="og:image" content="https://www.postmillenniumrenaissance.com/images/preview-trail-advocacy-atlas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trail Advocacy Atlas: mountain bike trail nonprofits in all 50 states, Washington DC and Puerto Rico">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.postmillenniumrenaissance.com/images/preview-trail-advocacy-atlas.jpg">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* ==== THEME PALETTES (CSS) — one block per theme; ids must match the JS THEMES registry ====
    The DEFAULT theme's block goes FIRST and carries the bare `:root` selector, which styles
@@ -372,6 +390,10 @@ ul.orgs li{
   color:var(--clay-t);border:1px solid var(--clay);padding:2px 6px;border-radius:2px;white-space:nowrap}
 .status-flag{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;
   color:var(--slate);border:1px dashed var(--slate);padding:2px 6px;border-radius:2px;white-space:nowrap}
+/* What backs a listing, when it is not the group's own website (EVIDENCE_TYPES). Words, not color. */
+.ev-flag{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.04em;
+  color:var(--slate);border:1px dotted var(--slate);padding:2px 6px;border-radius:2px;white-space:nowrap}
+.op-check{color:var(--slate)}
 
 /* ---- links that follow the visitor: Share button, active-filter chips, org profiles ---- */
 .share-btn{border-left:0}
@@ -677,6 +699,18 @@ ul.near-list li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border
 .state-path:hover{stroke:var(--ink);stroke-width:2}
 .maplabel{font:600 10px ui-monospace,Menlo,monospace;fill:#fff;pointer-events:none;text-anchor:middle}
 .maplabel.dark{fill:var(--ink)}   /* ink, not slate: slate on a mid-tone tile was ~1.9:1 */
+.maplabel.maplabel-n{font-size:13px}   /* the count under each state code on the Map tab cartogram */
+/* PHONE MAP LABELS. The tile maps are drawn 672 units wide and scale down with the screen, so on a
+   390px phone every label shrinks to about 54%: 10px state codes landed near 5px. On narrow screens
+   the labels grow in map units so they land near 10-11px on screen. The sizes still fit a 52-unit
+   tile ("CO" in 20px monospace is about 24 units wide) and the two lines do not touch. Screen only:
+   print keeps the measured sizes in the PRINT block. If the tile size (cell) or the line offsets in
+   buildCartogramSVG() / buildVoiceSVG() change, re-check these. */
+@media screen and (max-width:560px){
+  .maplabel{font-size:20px}
+  .maplabel.maplabel-n{font-size:18px}
+  .maplabel.voice-glyph{font-size:20px}
+}
 .unpinned{margin-top:12px;font-size:13px;color:var(--slate);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .unpinned-chip{border:1px solid var(--rule);border-radius:999px;padding:2px 10px;color:var(--ink);text-decoration:none;background:var(--paper)}
 a.unpinned-chip:hover{border-color:var(--slate)}
@@ -731,6 +765,13 @@ footer code{font-size:12px;background:#fff;padding:1px 5px;border:1px solid var(
   .why-slider input[type=range]::-moz-range-thumb{width:26px;height:26px}
 }
 .why-hint{margin:5px 0 0;font-size:12px;line-height:1.45;color:var(--slate)}
+/* "Published" / "Judgment pick" / "Illustrative" under each Why slider (WHY_BASIS). The word carries
+   the meaning; the outline only helps the eye. Judgment picks get the stronger outline because they
+   are the numbers a council should replace first. */
+.why-basis{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--slate)}
+.basis-tag{display:inline-block;margin-right:4px;padding:0 6px;border:1px solid var(--rule);border-radius:3px;
+  font-weight:600;font-size:12px;color:var(--ink);white-space:nowrap}
+.basis-tag.basis-judgment{border-color:var(--ink);border-style:dashed}
 /* Inline hover/focus info icon, e.g. next to "Maintenance / mile / year" */
 .info-ico{position:relative;display:inline-flex;vertical-align:-3px;margin-left:4px;color:var(--slate);cursor:help}
 .info-ico svg{display:block;width:13px;height:13px}
@@ -1027,7 +1068,7 @@ body.why-pin-on .share-pop{bottom:calc(var(--why-pin-h,64px) + 12px)}
   .why-slider{margin-bottom:9px}
 
   /* ---- minimum legible size on paper (~8pt). Screen uses 9-11px mono labels. ---- */
-  .parent,.draft-flag,.status-flag,.tree-state,.tree-count,.tree-span,.detail-card-tier,.detail-card-parent,
+  .parent,.draft-flag,.status-flag,.ev-flag,.tree-state,.tree-count,.tree-span,.detail-card-tier,.detail-card-parent,
   .scalebar,.wms-lbl,.why-bar-total-note,.why-axis-title,.stategroup h2 span,.cap-legend,.why-legend,
   .why-pct-badge,.abbr,.tree-abbr{font-size:8.5pt}
   /* SVG text is sized in the chart's own units, then scaled with the chart (a 12-unit label in
@@ -1330,6 +1371,8 @@ body{position:relative;isolation:isolate}   /* isolation makes the body a stacki
      lat,lng = real coordinates (only CA/CO/VT/OR have these)
      status  = "unconfirmed-active" (real org, activity uncertain)
      conf    = "draft" (not yet independently verified)
+     chk     = "YYYY-MM", the month this entry was last verified, ONLY when that is later than
+               LISTINGS_CHECKED below (every entry without chk was last checked in that review)
    TO ADD AN ORG: copy a line, keep the trailing comma, fill in fields.
    ============================================================ */
 const ORGS = [
@@ -1961,38 +2004,66 @@ function whyNum(v){return Number(v).toLocaleString()}
      fmt    formats the number shown next to the label
      hint   the honest caveat — every assumption a user could reasonably dispute
             should carry one, since this tab argues a case and has to show its work.
+     basis  where the STARTING value comes from: a key of WHY_BASIS just below
+            ("published", "judgment" or "illustrative"). Shown under every slider.
+     basisNote  one sentence on that basis: the source, or what local figure replaces it.
+            Same wording as the README table in the ROI Calculator (section 6.14); keep
+            the two in step, and never mark a default "published" without a named source.
    ============================================================================== */
 const WHY_INPUTS=[
-  {key:"miles",     group:"project", label:"Trail length",                    min:5,     max:50,     step:1,    value:10,    fmt:v=>v+" mi"},
+  {key:"miles",     group:"project", label:"Trail length",                    min:5,     max:50,     step:1,    value:10,    fmt:v=>v+" mi",
+   basis:"illustrative", basisNote:"Set it to the trail being proposed."},
   {key:"cost",      group:"project", label:"Base construction cost / mile",   min:10000, max:95000,  step:1000, value:45000, fmt:whyCash,
-   hint:"Turnkey professional singletrack, machine cut and hand finished. The Singletracks 2026 contractor survey puts it at $60K–$80K/mi; rock, bridging, and steep or wet ground push past that. The low end of this slider is realistic only for easy soil on gentle terrain."},
+   hint:"Turnkey professional singletrack, machine cut and hand finished. The Singletracks 2026 contractor survey puts it at $60K–$80K/mi; rock, bridging, and steep or wet ground push past that. The low end of this slider is realistic only for easy soil on gentle terrain.",
+   basis:"judgment", basisNote:"$45,000 sits between the two published benchmarks: $15,000–$40,000 for typical singletrack construction (San Luis Valley Great Outdoors toolkit) and $60,000–$80,000 for professional builds (Singletracks, April 2026). Replace it with a local quote."},
   {key:"plan",      group:"project", label:"Planning, design & permitting",   min:0,     max:25,     step:1,    value:12,    fmt:whyPct,
-   hint:"As a share of construction cost. Covers alignment flagging, environmental review, and the municipal staff hours pulled off other duties. Rarely appears on the capital line, but it is real money."},
+   hint:"As a share of construction cost. Covers alignment flagging, environmental review, and the municipal staff hours pulled off other duties. Rarely appears on the capital line, but it is real money.",
+   basis:"judgment", basisNote:"No published source was found for this share. Replace it with your planning staff's estimate."},
   {key:"maint",     group:"project", label:"Maintenance / mile / year",       min:500,   max:8000,   step:250,  value:1500,  fmt:whyCash,
    hint:"Published figures run from about $1,200–$2,525 per mile per year for paved and mixed-surface trails (American Trails, citing a 2007 Milwaukee County plan) to about $3,000–$4,000 for singletrack (Singletracks: budget 5% of build cost per year).",
-   tip:"Rocky, high-elevation-change, or jump-line trails generally require higher annual maintenance. Smooth, flowing singletrack often costs less to maintain."},
+   tip:"Rocky, high-elevation-change, or jump-line trails generally require higher annual maintenance. Smooth, flowing singletrack often costs less to maintain.",
+   basis:"judgment", basisNote:"The $1,500 default sits in the paved and mixed-surface range, below the about $3,000–$4,000 published for singletrack."},
   {key:"grant",     group:"project", label:"Public grant funding",            min:0,     max:80,     step:5,    value:25,    fmt:whyPct,
-   hint:"RTP, RAISE, CMAQ and state programs. Applied to BOTH options — a town does not need a non-profit to apply for public money, and any tool that implies otherwise is selling something."},
+   hint:"RTP, RAISE, CMAQ and state programs. Applied to BOTH options — a town does not need a non-profit to apply for public money, and any tool that implies otherwise is selling something.",
+   basis:"judgment", basisNote:"25% is a placeholder. The federal Recreational Trails Program can cover up to 80%; use the share your town expects to win."},
   {key:"years",     group:"project", label:"Comparison horizon",              min:0,     max:30,     step:1,    value:20,    fmt:v=>v===0?"Build only":v+" yrs",
-   hint:"Drag to 0 to compare construction cost alone, with no ongoing maintenance included on either side."},
+   hint:"Drag to 0 to compare construction cost alone, with no ongoing maintenance included on either side.",
+   basis:"illustrative", basisNote:"Pick the planning horizon your council uses."},
 
   {key:"volhours",  group:"partner", label:"Volunteer construction hours",    min:0,     max:15000,  step:100,  value:2500,  fmt:whyNum,
-   hint:"Total hours the non-profit mobilizes for hand finishing across the whole build, not per year."},
-  {key:"volrate",   group:"partner", label:"Value of one volunteer hour",     min:15,    max:60,     step:1,    value:35,    fmt:whyCash,
-   hint:"Independent Sector's national estimate is $34.79/hr (2024). State-level values run roughly $25–$50, so localize this if you are presenting to a council."},
+   hint:"Total hours the non-profit mobilizes for hand finishing across the whole build, not per year.",
+   basis:"judgment", basisNote:"No published source gives this number. Replace it with the partner group's own volunteer-hour records."},
+  {key:"volrate",   group:"partner", label:"Value of one volunteer hour",     min:15,    max:60,     step:1,    value:36,    fmt:whyCash,
+   hint:"Independent Sector's national estimate is $36.14/hr (2025, preliminary). State values run from $28.39 (Mississippi) to $42.98 (Washington), and $54.77 in Washington DC; Colorado's is $39.99. Localize this if you are presenting to a council.",
+   basis:"published", basisNote:"Independent Sector's 2025 national figure ($36.14, preliminary), rounded."},
   {key:"prod",      group:"partner", label:"Volunteer productivity vs. pros", min:20,    max:100,    step:5,    value:60,    fmt:whyPct,
-   hint:"A volunteer hour does not displace a contractor hour one-for-one. This discount is the difference between an honest estimate and an advocacy number."},
+   hint:"A volunteer hour does not displace a contractor hour one-for-one. This discount is the difference between an honest estimate and an advocacy number.",
+   basis:"judgment", basisNote:"No published source gives this number."},
   {key:"handshare", group:"partner", label:"Hand-finishing share of build",   min:0,     max:60,     step:5,    value:35,    fmt:whyPct,
-   hint:"The ceiling on what volunteer labor can offset. Excavator time, operator wages, and machine mobilization cannot be volunteered away, so no amount of volunteer labor drives cost below the machine-only floor."},
+   hint:"The ceiling on what volunteer labor can offset. Excavator time, operator wages, and machine mobilization cannot be volunteered away, so no amount of volunteer labor drives cost below the machine-only floor.",
+   basis:"judgment", basisNote:"No published source gives this number. A contractor's quote that splits machine and hand work would replace it."},
   {key:"private",   group:"partner", label:"Non-profit private capital",      min:0,     max:500000, step:5000, value:75000, fmt:whyCash,
-   hint:"Donations, corporate sponsorship, and outdoor-industry or foundation grants that municipalities are ineligible to apply for directly. This is the one funding pool that genuinely is partnership-only."},
+   hint:"Donations, corporate sponsorship, and outdoor-industry or foundation grants that municipalities are ineligible to apply for directly. This is the one funding pool that genuinely is partnership-only.",
+   basis:"judgment", basisNote:"No published source gives this number. Replace it with what the partner group can commit."},
   {key:"planoffset",group:"partner", label:"Planning absorbed by non-profit", min:0,     max:100,    step:5,    value:50,    fmt:whyPct,
-   hint:"Pro-bono trail planners, volunteer-led public comment, or a planning grant the non-profit secures."},
+   hint:"Pro-bono trail planners, volunteer-led public comment, or a planning grant the non-profit secures.",
+   basis:"judgment", basisNote:"No published source gives this number."},
   {key:"adopt",     group:"partner", label:"Maintenance done by volunteers",  min:0,     max:95,     step:5,    value:70,    fmt:whyPct,
-   hint:"Capped below 100% on purpose. Storm damage, drainage failures, liability inspections and anything needing a machine stay municipal even under a signed adoption agreement."},
+   hint:"Capped below 100% on purpose. Storm damage, drainage failures, liability inspections and anything needing a machine stay municipal even under a signed adoption agreement.",
+   basis:"judgment", basisNote:"No published source gives this number. Replace it with the terms of an actual adoption agreement."},
   {key:"coord",     group:"partner", label:"Partnership coordination / year", min:0,     max:40000,  step:1000, value:6000,  fmt:whyCash,
-   hint:"Staff time to schedule crews, train and supervise volunteers, carry insurance and waivers, and maintain tools. Almost never budgeted — and set it high enough with few volunteer hours and Option 2 comes out more expensive."},
+   hint:"Staff time to schedule crews, train and supervise volunteers, carry insurance and waivers, and maintain tools. Almost never budgeted — and set it high enough with few volunteer hours and Option 2 comes out more expensive.",
+   basis:"judgment", basisNote:"No published source was found for this cost."},
 ];
+/* ==== WHY BASIS — the three labels a slider's starting value can carry (same three-tier idea as the
+   ROI Calculator's methodology ledger). The label prints as a word, not only a color, so it survives
+   black-and-white printing and color blindness. ==== */
+const WHY_BASIS={
+  published:   {label:"Published",     meaning:"the starting value comes from a named source"},
+  judgment:    {label:"Judgment pick", meaning:"chosen so the comparison can run; no published source gives it, so replace it with local figures"},
+  illustrative:{label:"Illustrative",  meaning:"depends on the project being proposed"}
+};
+
 const WHY_GROUPS=[
   {id:"project", title:"The project", sub:"Applies to both options — the same trail, built to the same standard."},
   {id:"partner", title:"The partnership", sub:"Option 2 only. What the non-profit actually brings, and what it costs the town to work with them."},
@@ -2042,6 +2113,30 @@ const LIST_SOURCES=[
   {states:["AL","FL","GA","LA","MS","NC","SC","TN"], how:"SORBA chapters taken from SORBA's chapter list; every other group here was found one by one through web research.", src:"sorba.org/chapters"},
   {states:["ME","NH","MA","CT","RI"], how:"NEMBA chapters taken from NEMBA's chapter list; every other group here was found one by one through web research.", src:"nemba.org/chapters"},
 ];
+/* ==== LISTING CHECKS — when each listing was last verified, and what web presence backs it ====
+   LISTINGS_CHECKED is the month of the last review that covered EVERY entry. Source: commit edb7368
+   "Full state review" (2026-10-21), the 2026-10 state-by-state review of all 50 states, DC and PR,
+   which followed the A-J, K-S and T-Z re-checks of 2026-10-15 to 17. An entry re-verified later
+   carries its own chk:"YYYY-MM". After the next full review, change this one line and delete any chk
+   older than it. Never set a month that no review supports.
+
+   EVIDENCE_TYPES is worked out from each entry's own link (w), not stored, so it can never drift
+   from the link. First match wins, top to bottom; "site" is the fallback for any other address.
+   It says what KIND of web presence was found (a group with only a Facebook page is weaker evidence
+   of an active organization than one with its own site), not whether the page loaded today.
+     id     used in CSS (.ev-flag.ev-<id>) and the scorecard tally
+     label  shown in a group's Details and the state scorecard
+     flag   short word shown on the Directory row; "" = no flag (an own website is the normal case)
+     hosts  link hosts that put an entry in this type */
+const LISTINGS_CHECKED="2026-10";
+const LISTINGS_CHECKED_HOW="state-by-state review of all 50 states, DC and Puerto Rico";
+const EVIDENCE_TYPES=[
+  {id:"none",    label:"No website found",              flag:"No website",     hosts:[]},
+  {id:"social",  label:"Social media page only",        flag:"Social page only", hosts:["facebook.com","instagram.com"]},
+  {id:"listing", label:"Trail-directory listing only",  flag:"Directory listing only", hosts:["trailforks.com","mtbproject.com"]},
+  {id:"site",    label:"Its own website",               flag:"",               hosts:[]}
+];
+
 const LIST_SOURCE_DEFAULT="Assembled group by group from web research. Every entry was checked, but this is not a full coalition roster, so groups may be missing.";
 
 /* ==== VOICE_LEVELS REGISTRY — the "Who speaks for my state" map categories, strongest first. ====
@@ -2143,6 +2238,7 @@ const PRINT_AUTO_DELAY_MS=500;    // wait after restoring the view before openin
 const PRINT_QUERY_MAX=100;        // longest search text accepted back from the URL
 const CARTOGRAM_INK="#111111";    // dark-label color assumed when picking light vs dark cartogram text; keep
                                   // near-black so it matches .maplabel.dark (--ink) in every theme
+const ROI_CALC_URL="https://www.postmillenniumrenaissance.com/roi/";   // the Why tab links here for the return side (visitor spending, jobs)
 const SHARE_BASE_URL="https://postmillenniumrenaissance.com/trail-advocacy-atlas/";
                                   // every Share / Copy link points at the public PMR page; its wrapper passes
                                   // the #hash on to this page, so the shared view opens there (and on Pinkbike,
@@ -2170,6 +2266,17 @@ ORGS.forEach(o=>{
   if(ORG_BY_SLUG[k])k+="-"+o.s.toLowerCase();
   ORG_BY_SLUG[k]=o;SLUG_OF.set(o,k);
 });
+/* ---- listing checks: what backs each entry and when it was last verified (data: EVIDENCE_TYPES,
+   LISTINGS_CHECKED). evidenceOf() reads the link's host; "none" needs an empty w; "site" is the fallback. */
+const MONTH_NAMES=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function monthLabel(ym){const[y,m]=String(ym).split("-");return (MONTH_NAMES[+m-1]||"")+" "+y}
+const checkedOf=o=>o.chk||LISTINGS_CHECKED;
+function evidenceOf(o){
+  if(!o.w)return EVIDENCE_TYPES.find(t=>t.id==="none");
+  const host=o.w.replace(/^https?:\/\//,"").split(/[\/?#]/)[0].toLowerCase();
+  return EVIDENCE_TYPES.find(t=>t.hosts.some(h=>host===h||host.endsWith("."+h)))
+    ||EVIDENCE_TYPES.find(t=>t.id==="site");
+}
 const ORG_BY_ABBR={};                      // abbreviation -> org (abbreviations are unique, CLAUDE.md rule)
 ORGS.forEach(o=>{if(o.a)ORG_BY_ABBR[o.a]=o});
 const NETWORKS=new Set(ORGS.filter(o=>o.p&&ORG_BY_ABBR[o.p]).map(o=>o.p));   // every abbreviation that has chapters
@@ -2343,7 +2450,9 @@ function stateFacts(st){
     perM:PER_MILLION[st],rank:PER_MILLION_RANK[st],ranked:PER_MILLION_RANKED.length,
     pointMap:POINT_MAP_STATES.includes(st),
     mapped:orgs.filter(o=>o.lat!=null&&o.lng!=null).length,
-    source:src||null};
+    source:src||null,
+    evidence:EVIDENCE_TYPES.map(t=>({t,n:orgs.filter(o=>evidenceOf(o)===t).length})).filter(x=>x.n),
+    checked:[...new Set(orgs.map(checkedOf))].sort()};
   f.voice=f.statewide.length?"state":nets.some(x=>x.multi)?"network":f.n<=THIN_COVERAGE_MAX?"thin":"local";
   return STATE_FACT_CACHE[st]=f;
 }
@@ -2438,6 +2547,8 @@ function scorecardHTML(st){
       <dd><button type="button" class="sc-voice sc-voice-${f.voice}" data-route="#map?mode=voice" title="See every state on the Who speaks for my state map"><span aria-hidden="true">${v.glyph}</span> ${esc(v.label)}</button> ${swHTML}</dd>
       <dt>Networks with groups here</dt><dd>${netHTML}</dd>
       <dt>Listed by tier</dt><dd>${tierHTML}</dd>
+      <dt>What backs each listing</dt>
+      <dd>${f.evidence.map(x=>`${esc(x.t.label)} <i>${x.n}</i>`).join(" &middot; ")}. Last checked ${f.checked.map(monthLabel).map(esc).join(" to ")}.</dd>
       <dt>How this list was built</dt><dd>${esc(src?src.how:LIST_SOURCE_DEFAULT)}${src?` <span class="sc-src">Source: ${esc(src.src)}</span>`:""}</dd>
     </dl>
     <p class="sc-note">Counts are groups listed in this atlas. They reflect how much research has been done in each state, not how many groups exist, so a low count or rank says more about coverage than about the riding community. Rank covers the ${PER_MILLION_RANKED.length} places with a listed group (${placesLabel().replace(/^places with a group listed: /,"")}); the ${NATIONAL_COUNT} national or multi-state umbrella groups are not counted toward any state. Population: ${esc(POPULATION_SOURCE)}.</p>
@@ -2479,6 +2590,7 @@ function renderList(){
         <button type="button" class="org-more" data-toggle-org="${slug}" aria-expanded="${open}" aria-controls="op-${slug}">${open?"Close":"Details"}</button>
         ${o.conf==="draft"?'<span class="draft-flag" title="Not yet independently verified — supplied secondhand, URL and status unconfirmed">draft</span>':""}
         ${o.status==="unconfirmed-active"?'<span class="status-flag" title="Org and URL are real, but current activity could not be confirmed — one report suggested possible inactivity">not confirmed active</span>':""}
+        ${(ev=>ev.flag?`<span class="ev-flag ev-${ev.id}" title="${esc(ev.label)}: the only web presence found when this group was last checked (${esc(monthLabel(checkedOf(o)))})">${esc(ev.flag)}</span>`:"")(evidenceOf(o))}
         ${open?orgProfileHTML(o):""}
       </li>`}).join("");
     return `<section class="stategroup">
@@ -2502,6 +2614,7 @@ function orgProfileHTML(o){
     ${chain.length?`<p class="op-chain">Part of ${chain.map(x=>`<button type="button" data-open-org="${SLUG_OF.get(x)}" title="Open ${esc(x.n)}">${esc(x.n)}${x.a?" ("+esc(x.a)+")":""}</button>`).join(" &rsaquo; ")} &rsaquo; this group.</p>`:""}
     ${kids?`<p>Network with <button type="button" class="op-link" data-net="${esc(o.a)}">${kids} member group${kids===1?"":"s"} listed</button>.</p>`:""}
     ${o.status==="unconfirmed-active"?"<p>Listed, but no 2025 or later activity was found when it was checked.</p>":""}
+    <p class="op-check">Last checked ${esc(monthLabel(checkedOf(o)))}${o.chk?"":` (${esc(LISTINGS_CHECKED_HOW)})`}. Backed by: ${esc(evidenceOf(o).label.replace(/^Its/,"its"))}.</p>
     <div class="op-actions">
       ${o.w?`<a href="${esc(o.w)}" target="_blank" rel="noopener">Visit ${esc(host)} &rarr;</a>`:'<span class="noweb">No website on file</span>'}
       ${mapped?`<button type="button" data-pin-org="${slug}">See on the trailhead map</button>`:""}
@@ -3314,7 +3427,7 @@ function buildCartogramSVG(counts,{cell=52,gap=4,mini=false}={}){
       sq+=`<g><rect class="state-path${supported?" state-detailed":""}" data-state="${st}" x="${x}" y="${y}" width="${cell}" height="${cell}"
           rx="3" fill="${fill}"><title>${STATE_NAMES[st]}: ${n} listed${supported?" — click for real trailhead-level locations":""}</title></rect>
         <text class="maplabel${darkLabel?" dark":""}" x="${x+cell/2}" y="${y+cell/2-2}">${st}</text>
-        <text class="maplabel${darkLabel?" dark":""}" x="${x+cell/2}" y="${y+cell/2+13}" style="font-size:13px">${n||""}</text></g>`;
+        <text class="maplabel maplabel-n${darkLabel?" dark":""}" x="${x+cell/2}" y="${y+cell/2+13}">${n||""}</text></g>`;
     }
   });
   const w=cols*(cell+gap), h=rows*(cell+gap);
@@ -3696,6 +3809,7 @@ function whyShellHTML(){
           </label>
           <input type="range" id="why-${i.key}" min="${i.min}" max="${i.max}" step="${i.step}" value="${i.value}">
           ${i.hint?`<p class="why-hint">${i.hint}</p>`:""}
+          ${i.basis?`<p class="why-basis"><span class="basis-tag basis-${i.basis}">${esc(WHY_BASIS[i.basis].label)}</span> ${esc(i.basisNote||"")}</p>`:""}
         </div>`;
       }).join("")}
       ${g.id==="project"?inflationPills:""}
@@ -3716,7 +3830,8 @@ function whyShellHTML(){
   <h2 class="why-title">${esc(WHY_TEXT.heading)}</h2>
   <p class="why-lede">Same trail, two ways to pay for it — the town alone, or with a non-profit partner.
   <b>The trail is identical either way</b>; what changes is the money, the labor, and who carries the
-  maintenance afterward.</p>
+  maintenance afterward. This tab compares costs only; for what a trail returns (visitor spending, jobs,
+  breakeven), see the <a href="${ROI_CALC_URL}" target="_blank" rel="noopener noreferrer">Trail Investment ROI Calculator</a>.</p>
   <div class="why-layout">
     <div class="why-inputs">${groups}<button type="button" class="why-reset" id="why-reset">Reset to defaults</button></div>
     <div id="why-results"><div id="why-top"></div><div id="why-rest"></div></div>
@@ -3941,6 +4056,13 @@ function whyCaveatsHTML(){
     <p>An illustrative cost comparison for planning conversations. Every figure on this tab is an estimate computed from
     the inputs shown, all of which you can change. ${esc(WHY_TEXT.notice)}</p>
 
+    <h4>Where the starting values come from</h4>
+    <p>Each slider carries a label under it. ${Object.entries(WHY_BASIS).map(([id,b])=>{
+      const n=WHY_INPUTS.filter(i=>i.basis===id).length;
+      return `<b>${esc(b.label)}</b> (${n} of ${WHY_INPUTS.length}): ${esc(b.meaning)}.`;}).join(" ")}
+    The partnership's levers (volunteer hours, private money, the share of maintenance volunteers take on) are
+    judgment picks, so before presenting to a council, set them from the partner group's own records.</p>
+
     <h4>Cost benchmarks</h4>
     <p>Professional contractor-built singletrack runs roughly <b>$60,000–$80,000 per mile</b>, with technical rock work,
     bridging, boardwalk and steep or wet ground pushing above that. Terrain and soil drive far more of the spread than
@@ -3949,7 +4071,7 @@ function whyCaveatsHTML(){
     <span class="src">Sources: <a href="https://www.singletracks.com/mtb-trails/how-much-does-it-cost-to-build-a-mountain-bike-trail/" target="_blank" rel="noopener noreferrer">Singletracks contractor survey (April 2026)</a>; <a href="https://www.americantrails.org/resources/construction-and-maintenance-costs-for-trails" target="_blank" rel="noopener noreferrer">American Trails</a>, quoting a 2007 Milwaukee County plan. Other published singletrack construction figures run lower: <a href="https://material-civet.files.svdcdn.com/production/images/documents/Developing-Trail-Systems.pdf?dm=1620062839" target="_blank" rel="noopener noreferrer">San Luis Valley Great Outdoors toolkit, "Developing Trail Systems" (pp. 61–68)</a> gives $15,000–$40,000 per mile typical.</span></p>
 
     <h4>Valuing volunteer labor</h4>
-    <p>Volunteer hours are priced at Independent Sector's national value of volunteer time (<a href="https://independentsector.org/volunteer_time" target="_blank" rel="noopener noreferrer">Independent Sector</a>: <b>$34.79/hr</b> for 2024),
+    <p>Volunteer hours are priced at Independent Sector's national value of volunteer time (<a href="https://independentsector.org/volunteer_time" target="_blank" rel="noopener noreferrer">Independent Sector</a>: <b>$36.14/hr</b> for 2025, a preliminary figure published April 2026; Colorado's state value is $39.99),
     then discounted by a productivity factor, then capped at the hand-finishing share of the build. All three steps matter.
     Pricing volunteer hours at the headline rate with no discount and no cap is the single most common way these
     comparisons get inflated, and it is why the resulting numbers rarely survive contact with a finance director.</p>
@@ -3979,7 +4101,8 @@ function whyCaveatsHTML(){
     and it is <em>not</em> counted here — match rules vary too much by program to model responsibly, so the figures above are
     conservative on this point. Also excluded: schedule risk (volunteer builds take longer), build quality variance,
     the durability difference between machine-compacted and hand-finished tread, and every downstream economic effect —
-    visitor spending, property values, health outcomes. This tab compares what a trail <em>costs</em>, not what it returns.</p>
+    visitor spending, property values, health outcomes. This tab compares what a trail <em>costs</em>, not what it returns; the
+    <a href="${ROI_CALC_URL}" target="_blank" rel="noopener noreferrer">Trail Investment ROI Calculator</a> estimates the returns.</p>
 
     <p class="src">Full documentation: the cost model, every input and its sources are written up in the <a href="https://github.com/postmillennium-MTB/Trail-Advocacy-Atlas#readme" target="_blank" rel="noopener noreferrer">README on GitHub</a>.</p>
 
