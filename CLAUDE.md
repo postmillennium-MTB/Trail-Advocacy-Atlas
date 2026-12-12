@@ -21,6 +21,7 @@ Jon has no coding background and edits through GitHub's web UI. Deliver complete
 - `p` is the parent organization's abbreviation (for example `SORBA`, `CAMTB`) and is only set when membership is confirmed.
 - `lat`/`lng` are optional and only present for the point-map states (CA, CO, VT, OR). A multi-state organization (for example Orogenesis Collective) has no pin on purpose.
 - `status:"unconfirmed-active"` flags a real organization with no 2025 or later activity found. `conf:"draft"` is unused today.
+- `chk:"YYYY-MM"` is optional: the month a single entry was re-checked, only when later than `LISTINGS_CHECKED` in the data block. What backs each listing (own site, social page, directory listing, none) is worked out from `w` by `EVIDENCE_TYPES`, never stored. See the README section "Last checked and what backs each listing".
 - `s` is a two-letter code: `US` for national or multi-state umbrellas, `DC` (shown as "Washington DC") or `PR`.
 - Abbreviation collisions are disambiguated in `a` only, with a suffix (`CIMBA-IL`, `WAMBA-AL`, `RCMBA-AZ`). Real names stay untouched.
 - Renames and mergers are noted inside `r`, not kept as duplicate entries.
@@ -79,8 +80,9 @@ The Partnerships comparison (Option 1 municipal-only vs Option 2 with a non-prof
 **What must stay identical in both:**
 - `computeWhy()`: the cost model. As of October 2026 the two copies are identical apart from comments and quote style.
 - `WHY_INPUTS`: every slider's `min`, `max`, `step` and `value`. Also identical as of October 2026. Hint wording may differ, but any figure quoted in a hint may not.
+- Each `WHY_INPUTS` entry's `basis` (`published`, `judgment` or `illustrative`) and the source named in its `basisNote` (added December 2026 in both repos; note wording may differ).
 - The funding-source and warning-flag rules (the ROI Calculator keeps them in `WHY_FUNDING` and `whyFlags`; the Atlas implements the same logic inside its own render code and has no such registries).
-- Sourced figures: professional singletrack **$60,000–$80,000 per mile** (Singletracks.com contractor survey, April 2026), routine maintenance **$1,200–$2,525 per mile per year** for paved and mixed-surface trails (American Trails, quoting a 2007 Milwaukee County plan) and about **$3,000–$4,000** for singletrack (Singletracks' 5%-of-build-cost rule), the SLV GO toolkit's **$15,000–$40,000 per mile** typical singletrack construction as the lower published benchmark, volunteer time **$34.79/hr** (Independent Sector, 2024).
+- Sourced figures: professional singletrack **$60,000–$80,000 per mile** (Singletracks.com contractor survey, April 2026), routine maintenance **$1,200–$2,525 per mile per year** for paved and mixed-surface trails (American Trails, quoting a 2007 Milwaukee County plan) and about **$3,000–$4,000** for singletrack (Singletracks' 5%-of-build-cost rule), the SLV GO toolkit's **$15,000–$40,000 per mile** typical singletrack construction as the lower published benchmark, volunteer time **$36.14/hr** (Independent Sector, 2025, preliminary, published April 2026; slider default $36; state values in the hint: Mississippi $28.39, Washington $42.98, Washington DC $54.77, Colorado $39.99).
 - The caveats section heading, **"Data sources & methodology notes"**, and the substance of its paragraphs (the ROI Calculator shows it as a fold, the Atlas as a section).
 
 **What is allowed to differ:** layout and styling, the surrounding page chrome (the ROI Calculator's scenario buttons, currency and unit switcher and print report do not exist in the Atlas), and sentence-level wording that does not change a figure or a claim.
