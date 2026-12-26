@@ -1983,7 +1983,7 @@ const LANDING_TAB="start";    // what the plain address (no # at all) opens: the
 /* ==== WHY TAB — number formatters =============================================
    Declared above WHY_INPUTS because the registry stores direct references to
    them (`fmt:whyCash`), which is evaluated the moment the array is built. */
-function whyCash(n){return "$"+Math.round(n).toLocaleString()}
+function whyCash(n){const r=Math.round(n);return (r<0?"-":"")+"$"+Math.abs(r).toLocaleString()}
 function whyCashShort(n){
   const v=Math.round(n), s=v<0?"-":"", a=Math.abs(v);
   if(a>=1e6) return s+"$"+(a/1e6).toFixed(a>=1e7?1:2)+"M";
@@ -3951,7 +3951,7 @@ function updateWhy(){
     <h3>What the town has spent, year by year</h3>
     <p class="chart-desc">Cumulative municipal outlay. Year 0 is the capital cheque; the slope after that is annual
     maintenance the town still carries. ${m.crossover===null
-      ? "On these inputs the gap widens every year the non-profit keeps its crews out there: the maintenance liability, not the construction discount, drives most of the difference."
+      ? (v.years===0?"Build only: no upkeep is counted on either side.":m.opex1>m.opex2?"On these inputs the gap widens every year the non-profit keeps its crews out there: the maintenance liability, not the construction discount, drives most of the difference.":"On these inputs the partnership stays cheaper, but the gap does not grow: coordination costs as much as or more than the maintenance the volunteers take on.")
       : `On these assumptions the partnership costs the town more from year ${m.crossover} onward: coordination overhead has outgrown the maintenance it offsets.`}
     ${v.inflation>0?`Maintenance inflates at ${v.inflation}%/yr; all other costs are held flat.`:"Constant dollars — maintenance inflation is off."}</p>
     ${whyLegend([{label:WHY_TEXT.opt1,color:"var(--ink)"},{label:WHY_TEXT.opt2,color:"var(--clay)"}])}
