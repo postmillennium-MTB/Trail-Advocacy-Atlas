@@ -377,7 +377,7 @@ ul.orgs li{
 .tier-regional{background:var(--tier-regional)}
 .tier-state{background:var(--tier-state)}
 .tier-local{background:var(--tier-local)}
-.org-main{flex:1;min-width:0}
+.org-main{flex:1 1 150px;min-width:0}   /* 150px floor: on phones the flags wrap below instead of squeezing the text */
 .org-name{font-weight:600}
 .org-name a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--clay-t)}
 .org-name a:hover{background:var(--clay-t);color:#fff;border-color:var(--clay-t)}
@@ -1422,6 +1422,7 @@ const ORGS = [
 {n:"Silverton Singletrack Society",a:"SSS",s:"CO",tier:"local",c:"Silverton",r:"Silverton; Baker's Park trail system, IMBA chapter",lat:37.8117,lng:-107.6645,w:"https://www.silvertonsingletracksociety.org/"},
 {n:"Boulder Area Trails Coalition",a:"BATCO",s:"CO",tier:"local",c:"Boulder",r:"Boulder County; multi-use non-motorized trail advocacy coalition that includes mountain bikers; volunteer trail work",lat:40.015,lng:-105.2705,w:"https://www.bouldertrails.org/"},
 {n:"Mancos Trails Group",a:"MTG",s:"CO",tier:"local",c:"Mancos",r:"Mancos area; all-volunteer multi-use trail stewardship (Aqueduct, Chicken Creek, Mancos Spur); fiscally sponsored by Mancos Valley Resources",lat:37.3453,lng:-108.2896,w:"https://www.mancostrails.org/"},
+{n:"West Grand Recreation Foundation",a:"WGRF",s:"CO",tier:"local",c:"Kremmling",r:"Kremmling, Grand County; community recreation nonprofit leading a proposed 30-mile non-motorized trail network at BLM Wolford Mountain (Zone 3), building on about 6 miles today; in planning with a 2026 IMBA Trail Accelerator Grant, construction not yet funded",lat:40.0565,lng:-106.3782,chk:"2026-12",w:"https://www.visitgrandcounty.com/listings/west-grand-recreation-foundation/"},
 {n:"Vermont Mountain Bike Association",a:"VMBA",s:"VT",tier:"state",r:"Statewide; 28 chapters, shared membership platform",lat:44.2601,lng:-72.5754,w:"https://vmba.org/"},
 {n:"Addison County Bike Club",a:"AC/BC",s:"VT",tier:"local",p:"VMBA",r:"Middlebury area",lat:44.0151,lng:-73.167,w:"https://addisoncountybikeclub.org/"},
 {n:"Ascutney Trails Association",a:"",s:"VT",tier:"local",p:"VMBA",r:"Mount Ascutney",lat:43.48,lng:-72.3866,w:"https://www.ascutneytrails.com/"},
@@ -2133,7 +2134,7 @@ const LISTINGS_CHECKED_HOW="state-by-state review of all 50 states, DC and Puert
 const EVIDENCE_TYPES=[
   {id:"none",    label:"No website found",              flag:"No website",     hosts:[]},
   {id:"social",  label:"Social media page only",        flag:"Social page only", hosts:["facebook.com","instagram.com"]},
-  {id:"listing", label:"Trail-directory listing only",  flag:"Directory listing only", hosts:["trailforks.com","mtbproject.com"]},
+  {id:"listing", label:"Directory listing only",          flag:"Directory listing only", hosts:["trailforks.com","mtbproject.com","visitgrandcounty.com"]},
   {id:"site",    label:"Its own website",               flag:"",               hosts:[]}
 ];
 

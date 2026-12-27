@@ -2,7 +2,7 @@
 
 A single-file, zero-dependency directory of nonprofit mountain bike trail advocacy organizations across the United States. Searchable, filterable by tier and state, with a donut chart, a 50-state cartogram, real geocoded trailhead maps for four states, and a **Why** tab that models what one of these organizations is actually worth to a town in dollars. Built to the same architecture as PMR's other tools: one HTML file, no build step, deploy anywhere.
 
-**Current status:** 449 organizations across all 50 states, Washington DC, and Puerto Rico.
+**Current status:** 450 organizations across all 50 states, Washington DC, and Puerto Rico.
 
 ---
 
@@ -36,9 +36,9 @@ Everything lives in one JavaScript array near the top of the `<script>` block, c
 - `national` — umbrella bodies spanning the whole country (IMBA, NICA). Dark dot.
 - `regional` — umbrella bodies or single orgs spanning multiple states or a broad multi-community footprint within one state (NEMBA, SORBA, MORE, Oregon Timber Trail Alliance). Neon/accent-colored dot.
 - `state` — a statewide coalition of local orgs, or a single org that's the de facto statewide voice (JORBA in NJ, KYMBA in KY, CAMTB in CA). Brown/gold dot.
-- `local` — everything else: town, county, or regional chapters. This is the vast majority of entries — 422 of 449. Green dot.
+- `local` — everything else: town, county, or regional chapters. This is the vast majority of entries — 423 of 450. Green dot.
 
-Current split: 2 national, 5 regional, 20 state, 422 local (449 total). Update this line, the total in "Current status", and the local count above whenever entries are added or removed.
+Current split: 2 national, 5 regional, 20 state, 423 local (450 total). Update this line, the total in "Current status", and the local count above whenever entries are added or removed.
 
 To add a new organization, find the right state section and insert a line following the same pattern. If in doubt, hand the file to Claude with "add these orgs to the atlas" — that's how this whole thing was built, incrementally, one state or one pasted list at a time.
 
@@ -62,8 +62,8 @@ Every other state was assembled org-by-org from web search — real, but not nec
 
 **Last checked and what backs each listing (December 2026).** Each group's profile says when the listing was last checked and what kind of link backs it; the state scorecard tallies the same for the state, and Directory rows flag anything weaker than the group's own website ("Social page only", "Directory listing only", "No website"). Two settings in the data block drive it:
 
-- `LISTINGS_CHECKED` (`"2026-10"`) with `LISTINGS_CHECKED_HOW`: the month of the last full state-by-state review (all 50 states, DC and Puerto Rico; see commit edb7368). An entry re-checked later than that carries its own `chk:"YYYY-MM"`; no entry has one yet. After the next full review, change `LISTINGS_CHECKED` and delete any `chk` older than it.
-- `EVIDENCE_TYPES`: worked out from each entry's link (`w`), not stored per entry. A Facebook or Instagram link counts as a social page, a Trailforks or MTB Project link as a directory listing, an empty link as no website, and anything else as the group's own website. Adding a host to a type's `hosts` list is the only edit needed. As of December 2026: own website 424, social page 13, directory listing 6, no website 6.
+- `LISTINGS_CHECKED` (`"2026-10"`) with `LISTINGS_CHECKED_HOW`: the month of the last full state-by-state review (all 50 states, DC and Puerto Rico; see commit edb7368). An entry re-checked later than that carries its own `chk:"YYYY-MM"`; one entry has one (West Grand Recreation Foundation, December 2026). After the next full review, change `LISTINGS_CHECKED` and delete any `chk` older than it.
+- `EVIDENCE_TYPES`: worked out from each entry's link (`w`), not stored per entry. A Facebook or Instagram link counts as a social page, a Trailforks, MTB Project or Visit Grand County link as a directory listing, an empty link as no website, and anything else as the group's own website. Adding a host to a type's `hosts` list is the only edit needed. As of December 2026: own website 424, social page 13, directory listing 7, no website 6.
 
 This records what kind of source backs the listing, not how carefully it was read; the repo has no per-entry record of that, so the page does not claim one.
 
@@ -85,7 +85,7 @@ This records what kind of source backs the listing, not how carefully it was rea
 
 **Entries kept but flagged "not confirmed active"** after the 2026-10 review, because the group is real but no 2025-26 activity could be found: Hawaii Mountain Bike Association, San Miguel Bike Alliance (CO), Cuchara Mountain Trails Alliance (CO), Lake Mountain Bicycle Club (UT).
 
-**Abbreviation collisions** across unrelated orgs in different states are resolved with a state suffix on the `a` field only, so every abbreviation in the file is unique (checked 2026-10-24: no duplicate abbreviations or names among the 449 entries). Examples: ( `CIMBA-IL` vs. Idaho's `CIMBA`, `SMBA-NY` vs. Colorado's `SMBA`, `OMBA-OK` vs. Oregon/Colorado's `OMBA`; `MMBA-UT` for Moab vs. Michigan's `MMBA`, and likewise `HTA-AZ`, `MAMBA-CO`, `RAMBO-MN`, `KMBC-IL`, `SWMMBA-MT`, `CORBA-IL`, `CAMBA-OH`) — the real org names are untouched, this only disambiguates the abbreviation column.
+**Abbreviation collisions** across unrelated orgs in different states are resolved with a state suffix on the `a` field only, so every abbreviation in the file is unique (checked 2026-12-27: no duplicate abbreviations or names among the 450 entries). Examples: ( `CIMBA-IL` vs. Idaho's `CIMBA`, `SMBA-NY` vs. Colorado's `SMBA`, `OMBA-OK` vs. Oregon/Colorado's `OMBA`; `MMBA-UT` for Moab vs. Michigan's `MMBA`, and likewise `HTA-AZ`, `MAMBA-CO`, `RAMBO-MN`, `KMBC-IL`, `SWMMBA-MT`, `CORBA-IL`, `CAMBA-OH`) — the real org names are untouched, this only disambiguates the abbreviation column.
 
 ## States with no coverage yet
 
@@ -264,7 +264,7 @@ Anything that looks like data can be clicked: By state slices and legend rows (C
 
 **Directory profiles.** "Details" on a row opens a short profile in place, built only from fields already in the data: tier, state, abbreviation, the parent chain (each step clickable), the number of member groups for a network, the website, a "See on the trailhead map" link when the group has a pin, "Copy link to this group" and "Suggest a correction" (see below).
 
-**449 versus 445.** The header counts every entry (449). The By state ring counts the 445 tied to one state; the 4 national or multi-state entries (`s:"US"`) are not drawn, and a note under the ring now says so and links to them.
+**450 versus 446.** The header counts every entry (450). The By state ring counts the 446 tied to one state; the 4 national or multi-state entries (`s:"US"`) are not drawn, and a note under the ring now says so and links to them.
 
 ## Stat strip, state scorecards and "Who speaks for my state"
 
@@ -343,7 +343,7 @@ A link to the atlas shows its own preview image (1200x630, `images/preview-trail
 
 ## Working with Claude on this file
 
-The fastest way to extend this: paste a list of orgs (with state, city/region if known) into a new chat message along with the current `.html` file, and ask Claude to verify and add them. Claude will web-search each one, confirm it's a real active organization with a live site (or note honestly when it can't verify), and append correctly-formatted entries — following the same sourcing discipline as everything already in the file. That's exactly how this atlas grew from a 38-organization Colorado list to 449 entries covering the entire country.
+The fastest way to extend this: paste a list of orgs (with state, city/region if known) into a new chat message along with the current `.html` file, and ask Claude to verify and add them. Claude will web-search each one, confirm it's a real active organization with a live site (or note honestly when it can't verify), and append correctly-formatted entries — following the same sourcing discipline as everything already in the file. That's exactly how this atlas grew from a 38-organization Colorado list to 450 entries covering the entire country.
 
 ## License
 
